@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Коллекция фильмов</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <form id="film-form" novalidate>
+      <div class="form-group">
+        <label for="title">Название:</label>
+        <input type="text" id="title" name="title">
+        <span class="error-msg" id="title-error"></span>
+      </div>
+
+      <div class="form-group">
+        <label for="genre">Жанр:</label>
+        <input type="text" id="genre" name="genre">
+        <span class="error-msg" id="genre-error"></span>
+      </div>
+
+      <div class="form-group">
+        <label for="releaseYear">Год:</label>
+        <input type="number" id="releaseYear" name="releaseYear" min="1888" max="2100">
+        <span class="error-msg" id="year-error"></span>
+      </div>
+
+      <div class="form-group checkbox-group">
+        <input type="checkbox" id="isWatched" name="isWatched">
+        <label for="isWatched">Успели посмотреть?</label>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" id="submit-btn">Добавить</button>
+        <button type="button" id="cancel-btn" class="hidden">Отменить редактирование</button>
+      </div>
+    </form>
+
+    <div class="toolbar">
+      <select id="sort-select" class="sort-select">
+        <option value="year">Год</option>
+        <option value="title">Название</option>
+        <option value="genre">Жанр</option>
+      </select>
+      <button type="button" id="sort-btn">Сортировать</button>
+    </div>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Название</th>
+            <th>Жанр</th>
+            <th>Год</th>
+            <th>Успели посмотреть?</th>
+            <th>Действие</th>
+          </tr>
+        </thead>
+        <tbody id="film-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="index.js"></script>
+</body>
+</html>
